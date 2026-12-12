@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Indigo Ape</title>
 <meta name="description" content="Indigo Ape: books and tools. The full site is on its way.">
 <style>
@@ -10,9 +11,9 @@
   @media (prefers-color-scheme: dark) {
     :root { --flag: #201C1B; --pitch: #F9F6F2; --patina: #81C6C1; --grit: #D6D0C7; }
   }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; }
   body { background: var(--flag); color: var(--pitch); font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-         display: grid; place-items: center; padding: 0 max(16px, 5vw); }
+         min-height: 100dvh; display: grid; place-items: safe center; padding: 0 max(16px, 5vw); }
   main { max-width: 36rem; }
   h1 { color: var(--patina); font-size: 2.6rem; line-height: 1.1; margin: 0 0 .25rem; }
   .say { color: var(--grit); margin: 0 0 1.5rem; }
