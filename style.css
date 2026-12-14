@@ -1,0 +1,56 @@
+/* Colours from indigoape/design tokens/tokens.json (decision 0001). */
+:root {
+  color-scheme: light dark;
+  --flag: #F9F6F2;     /* background (light) */
+  --pitch: #120F0D;    /* text (light) */
+  --patina: #185B58;   /* Liver Patina: primary, links, focus */
+  --yellow: #F8BD2C;   /* Double Yellow: fill with Pitch text */
+  --grit: #736D69;     /* muted text, borders */
+  --kerb: #D6D0C7;     /* decorative rules (light) */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --flag: #201C1B;   /* Wet Tarmac */
+    --pitch: #F9F6F2;  /* Flag */
+    --patina: #81C6C1; /* Liver Patina tint */
+    --grit: #D6D0C7;   /* Kerb: muted text (dark) */
+    --kerb: #736D69;   /* Grit: borders (dark) */
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--flag); color: var(--pitch);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100dvh; display: flex; flex-direction: column;
+  padding: 0 16px; overflow-wrap: break-word;
+}
+header, main, footer { width: 100%; max-width: 40rem; margin: 0 auto; }
+header { padding-top: 3rem; }
+main { flex: 1; }
+a { color: var(--patina); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--patina); outline-offset: 2px; border-radius: 2px; }
+
+.skip { position: absolute; left: 16px; top: -10rem; background: var(--yellow); color: #120F0D;
+  padding: .5rem .75rem; border-radius: 4px; font-weight: 600; z-index: 1; }
+.skip:focus { top: 1rem; }
+
+.brand { display: flex; align-items: center; gap: 1rem; margin: 0;
+  color: var(--patina); font-size: 2.25rem; line-height: 1.1; }
+.brand img { display: block; width: 72px; height: auto; flex: none; }
+.lede { font-size: 1.1875rem; margin: 1.25rem 0 2.5rem; }
+
+main h1 { color: var(--patina); font-size: 2rem; line-height: 1.2; margin: 2rem 0 0; }
+h2 { font-size: 1.375rem; margin: 0 0 1rem; }
+.card { border: 1px solid var(--kerb); border-radius: 8px; padding: 1.25rem; }
+.card h3 { font-size: 1.25rem; line-height: 1.3; margin: 0; }
+.subtitle { color: var(--grit); margin: .25rem 0 1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0; padding: 0; list-style: none; }
+.button { display: inline-block; background: var(--yellow); color: #120F0D; text-decoration: none;
+  font-weight: 600; padding: .35rem .85rem; border-radius: 4px; }
+.button:hover { text-decoration: underline; }
+.more { margin: 1rem 0 0; }
+
+footer { color: var(--grit); padding: 3rem 0 2rem; font-size: .9375rem; }
+footer p { margin: 0; }
