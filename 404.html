@@ -25,7 +25,8 @@
   <p><a class="button" href="/">Go to the home page</a> or see <a href="/books/">all books</a>.</p>
 </main>
 <footer>
-  <p><a href="https://github.com/indigoape">Indigo Ape on GitHub</a> · © 2026 Indigo Ape</p>
+  <p><a href="https://github.com/indigoape">Indigo Ape on GitHub</a> · © <span class="year">2026</span> Indigo Ape</p>
 </footer>
+<script>for (const el of document.querySelectorAll(".year")) el.textContent = new Date().getFullYear();</script>
 </body>
 </html>
